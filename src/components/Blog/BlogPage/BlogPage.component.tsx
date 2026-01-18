@@ -31,7 +31,7 @@ function ExternalLink(props: any) {
 function BlogPage({ image, title, routerId, markdown }: BlogPageProps) {
   const { colorScheme } = useMantineColorScheme();
   const lightColourScheme = colorScheme === 'light';
-  useDocumentTitle(`${title} ✨ Ben Maxwell`);
+  useDocumentTitle(`${title} ✨ Bea Maxwell`);
 
   return !markdown ? (
     <Center>
@@ -48,7 +48,7 @@ function BlogPage({ image, title, routerId, markdown }: BlogPageProps) {
         <meta property="og:image" content={image} />
         <meta
           property="og:url"
-          content={`https://www.benmaxwell.dev/blog/${routerId}`}
+          content={`https://www.beamaxwell.dev/blog/${routerId}`}
         />
 
         <meta name="twitter:card" content="summary_large_image" />

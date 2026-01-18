@@ -29,7 +29,7 @@ function StudyInfo({
   hideButton,
   childComp,
 }: StudyInfoProps) {
-  useDocumentTitle(`${data?.title} ✨ Ben Maxwell`);
+  useDocumentTitle(`${data?.title} ✨ Bea Maxwell`);
 
   return (
     <>

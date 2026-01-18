@@ -9,7 +9,7 @@ import { useDocumentTitle } from '@mantine/hooks';
 
 function Blog() {
   const { data: blog_posts } = useBlog();
-  useDocumentTitle('Blog ✨ Ben Maxwell');
+  useDocumentTitle('Blog ✨ Bea Maxwell');
 
   return !blog_posts ? (
     <Center>

@@ -19,7 +19,7 @@ function CaseStudies() {
   const { data: caseStudies } = useCaseStudies();
   const { colorScheme } = useMantineColorScheme();
   const windowDimension = useWindowDimension();
-  useDocumentTitle('Case Studies ✨ Ben Maxwell');
+  useDocumentTitle('Case Studies ✨ Bea Maxwell');
 
   const lightColourScheme = colorScheme === 'light';
   const isMobile = windowDimension <= 1040;

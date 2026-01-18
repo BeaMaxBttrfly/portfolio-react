@@ -23,7 +23,7 @@ function Nav({ visible }: NavProps) {
     <div className={visible ? styles.container : styles['container--hidden']}>
       <div className={isDarkMode ? styles.logo : styles['logo--light']}>
         <h1>
-          <Link to="/">Ben Maxwell</Link>
+          <Link to="/">Bea Maxwell</Link>
         </h1>
       </div>
 
@@ -56,7 +56,7 @@ function Nav({ visible }: NavProps) {
           }
         >
           <h1>
-            <Link to="/">Ben Maxwell</Link>
+            <Link to="/">Bea Maxwell</Link>
           </h1>
         </div>
       )}
@@ -89,7 +89,7 @@ function Nav({ visible }: NavProps) {
         >
           <div className={isDarkMode ? styles.logo : styles['logo--light']}>
             <h1>
-              <Link to="/">Ben Maxwell</Link>
+              <Link to="/">Bea Maxwell</Link>
             </h1>
           </div>
           <li>

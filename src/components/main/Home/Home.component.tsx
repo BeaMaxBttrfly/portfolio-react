@@ -29,7 +29,7 @@ function Home() {
         }
         altColour={colorScheme === 'light'}
         buttonText={'Reveal Email'}
-        buttonLink={'https://mailhide.io/en/e/ZEQSF'}
+        buttonLink={'https://mailhide.io/e/QjnIE8J0'}
       />
       <Banner
         title={'Resume'}

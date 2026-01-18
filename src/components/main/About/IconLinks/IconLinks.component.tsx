@@ -12,7 +12,7 @@ function IconLinks() {
           <a
             target="_blank"
             rel="noreferrer"
-            href="https://github.com/BenMaxGCU"
+            href="https://github.com/BeaMaxBttrfly"
           >
             <i>
               <FontAwesomeIcon icon={faGithub} />
@@ -23,7 +23,7 @@ function IconLinks() {
           <a
             target="_blank"
             rel="noreferrer"
-            href="https://www.linkedin.com/in/ben-maxwell-13498316b/"
+            href="https://www.linkedin.com/in/bea-maxwell-13498316b/"
           >
             <i>
               <FontAwesomeIcon icon={faLinkedin} />

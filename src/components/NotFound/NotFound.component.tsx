@@ -6,7 +6,7 @@ import styles from './NotFound.module.scss';
 
 const NotFound = () => {
   const navigate = useNavigate();
-  useDocumentTitle('Oops ✨ Ben Maxwell');
+  useDocumentTitle('Oops ✨ Bea Maxwell');
 
   return (
     <div className={styles.hero}>

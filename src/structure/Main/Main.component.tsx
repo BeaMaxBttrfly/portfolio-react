@@ -56,7 +56,7 @@ function Main() {
                 childComp={
                   <DownloadButton
                     buttonText={'Download Dissertation'}
-                    buttonLink={require('../../assets/docs/Honours - Final Report (Ben Maxwell).docx')}
+                    buttonLink={require('../../assets/docs/Honours - Final Report (Bea Maxwell).docx')}
                     altColour={colorScheme === 'light'}
                   />
                 }
