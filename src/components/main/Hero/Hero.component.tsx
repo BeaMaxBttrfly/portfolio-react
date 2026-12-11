@@ -8,12 +8,12 @@ type HeroProps = {
 };
 
 function Hero(props: HeroProps) {
-  useDocumentTitle('Bea Maxwell');
+  useDocumentTitle('Bee Maxwell');
 
   return (
     <div className={styles.hero}>
       <div className={styles['hero-container']}>
-        <h1>Hello, I'm Bea.</h1>
+        <h1>Hello, I'm Bee.</h1>
         <h2>a software engineer.</h2>
         <div className={styles['icon-box']}>
           <div className={styles.icon} onClick={props.scrollToComponent}>

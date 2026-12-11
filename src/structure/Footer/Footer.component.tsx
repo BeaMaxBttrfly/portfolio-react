@@ -5,7 +5,7 @@ function Footer() {
     <footer>
       <div className={styles.container}>
         <p className={styles.footer}>
-          &#10024; {new Date().getFullYear()} Bea Maxwell.
+          &#10024; {new Date().getFullYear()} Bee Maxwell.
         </p>
       </div>
     </footer>

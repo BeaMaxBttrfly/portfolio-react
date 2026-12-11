@@ -31,7 +31,7 @@ function ExternalLink(props: any) {
 function BlogPage({ image, title, routerId, markdown }: BlogPageProps) {
   const { colorScheme } = useMantineColorScheme();
   const lightColourScheme = colorScheme === 'light';
-  useDocumentTitle(`${title} ✨ Bea Maxwell`);
+  useDocumentTitle(`${title} ✨ Bee Maxwell`);
 
   return !markdown ? (
     <Center>
