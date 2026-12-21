@@ -64,7 +64,6 @@
     max-width: 100%;
     height: auto;
     margin: 1.5rem auto;
-    border: 1.5px solid var(--line);
     border-radius: 1rem;
   }
 }
@@ -75,7 +74,6 @@
   max-height: 32rem;
   object-fit: cover;
   margin-bottom: 2rem;
-  border: 1.5px solid var(--line);
   border-radius: 1.5rem;
   box-shadow: var(--shadow);
 }
