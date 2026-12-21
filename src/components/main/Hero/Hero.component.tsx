@@ -1,17 +1,17 @@
 import { ArrowDownIcon } from '@modulz/radix-icons';
 import React from 'react';
 import styles from './Hero.module.scss';
-import { useDocumentTitle } from '@mantine/hooks';
+import PageMeta from '../../../seo/PageMeta';
 
 type HeroProps = {
   scrollToComponent?: () => void;
 };
 
 function Hero(props: HeroProps) {
-  useDocumentTitle('Bee Maxwell');
-
   return (
-    <section className={styles.hero} aria-labelledby="hero-title">
+    <>
+      <PageMeta path="/" data={{ blogPosts: [], caseStudies: [] }} />
+      <section className={styles.hero} aria-labelledby="hero-title">
       <div className={styles['desktop-pc']} aria-hidden="true">
         <div className={styles['desktop-tower']}>
           <span className={styles['tower-drive']} />
@@ -69,7 +69,8 @@ function Hero(props: HeroProps) {
           </button>
         </div>
       </div>
-    </section>
+      </section>
+    </>
   );
 }
 

@@ -3,11 +3,10 @@ import { Record } from 'pocketbase';
 import getFileUrl from '../CaseStudies/apiHooks/getFileUrl';
 import styles from './Blog.module.scss';
 import useBlog from './apiHooks/useBlog';
-import { useDocumentTitle } from '@mantine/hooks';
+import PageMeta from '../../seo/PageMeta';
 
 function Blog() {
   const { data: blog_posts } = useBlog();
-  useDocumentTitle('Blog ✨ Bee Maxwell');
 
   if (!blog_posts) {
     return (
@@ -21,41 +20,52 @@ function Blog() {
     );
   }
 
+  const metadataData = {
+    blogPosts: blog_posts,
+    caseStudies: [],
+  };
+
   if (blog_posts.length === 0) {
     return (
-      <div className={styles.empty} role="status">
-        <p>No blog posts available.</p>
-      </div>
+      <>
+        <PageMeta path="/blog" data={metadataData} />
+        <div className={styles.empty} role="status">
+          <p>No blog posts available.</p>
+        </div>
+      </>
     );
   }
 
   const featuredPost = blog_posts[0];
 
   return (
-    <div className={styles.blog}>
-      <section className={styles.featured} aria-label="Featured blog post">
-        <BlogItem
-          title={featuredPost.title}
-          description={featuredPost.description}
-          image={getFileUrl(featuredPost as Record, featuredPost.coverImg)}
-          routerLink={`/blog/${featuredPost.routerId}`}
-        />
-      </section>
-      {blog_posts.length > 1 && (
-        <div className={styles.grid}>
-          {blog_posts.slice(1).map((post) => (
-            <BlogItem
-              key={post.id}
-              title={post.title}
-              description={post.description}
-              image={getFileUrl(post as Record, post.coverImg)}
-              routerLink={`/blog/${post.routerId}`}
-              simpleBlogPost={true}
-            />
-          ))}
-        </div>
-      )}
-    </div>
+    <>
+      <PageMeta path="/blog" data={metadataData} />
+      <div className={styles.blog}>
+        <section className={styles.featured} aria-label="Featured blog post">
+          <BlogItem
+            title={featuredPost.title}
+            description={featuredPost.description}
+            image={getFileUrl(featuredPost as Record, featuredPost.coverImg)}
+            routerLink={`/blog/${featuredPost.routerId}`}
+          />
+        </section>
+        {blog_posts.length > 1 && (
+          <div className={styles.grid}>
+            {blog_posts.slice(1).map((post) => (
+              <BlogItem
+                key={post.id}
+                title={post.title}
+                description={post.description}
+                image={getFileUrl(post as Record, post.coverImg)}
+                routerLink={`/blog/${post.routerId}`}
+                simpleBlogPost={true}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </>
   );
 }
 

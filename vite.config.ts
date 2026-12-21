@@ -10,6 +10,9 @@ export default defineConfig({
   build: {
     outDir: 'build',
   },
+  ssr: {
+    target: 'node',
+  },
   server: {
     open: true,
   },

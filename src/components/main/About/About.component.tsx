@@ -11,14 +11,14 @@ function About() {
           <h2 id="about-title">About Me</h2>
           <p>
             Hello, my name is Bee Maxwell. I am a software engineer with
-            experience in UI design, frontend development and backend
-            development. I am currently working at Arcadis and have had great
-            opportunities to work on projects for Transport Scotland, Traffic
-            Scotland and National Transport Authority.
+            experience in UI design, frontend development, and backend
+            development. I currently work at Arcadis, where I’ve had the
+            opportunity to contribute to projects for Transport Scotland,
+            Traffic Scotland, and the National Transport Authority.
             <br />
             <br />
-            Throughout my career in software engineering I have learned a
-            multitude of languages and frameworks such as:
+            Throughout my career, I’ve gained experience with a wide range of
+            programming languages and frameworks, including:
           </p>
           <AboutList />
           <IconLinks />
