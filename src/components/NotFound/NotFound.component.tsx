@@ -1,25 +1,22 @@
-import { Center, Title } from '@mantine/core';
 import { useDocumentTitle } from '@mantine/hooks';
 import { StarIcon } from '@modulz/radix-icons';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import styles from './NotFound.module.scss';
 
 const NotFound = () => {
-  const navigate = useNavigate();
   useDocumentTitle('Oops ✨ Bee Maxwell');
 
   return (
-    <div className={styles.hero}>
-      <div className={styles['hero-container']}>
-        <h1>Oops.</h1>
-        <h2>I can't find that page, sorry about that.</h2>
-        <div className={styles['icon-box']}>
-          <div className={styles.icon} onClick={() => navigate('/')}>
-            <StarIcon style={{ width: 36, height: 36, color: '#C94B62' }} />
-          </div>
-        </div>
+    <section className={styles.notFound} aria-labelledby="not-found-title">
+      <div className={styles.content}>
+        <h1 id="not-found-title">Oops.</h1>
+        <p>I can't find that page, sorry about that.</p>
+        <Link className={styles.homeLink} to="/">
+          <StarIcon aria-hidden="true" />
+          <span>Return home</span>
+        </Link>
       </div>
-    </div>
+    </section>
   );
 };
 

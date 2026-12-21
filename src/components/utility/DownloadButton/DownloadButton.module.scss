@@ -1,57 +1,21 @@
 .button {
-  background-color: transparent;
-  border-color: white;
-  border-width: 1px;
-  color: white;
-  cursor: pointer;
-
-  padding-bottom: calc(0.5em - 1px);
-  padding-left: 1em;
-  padding-right: 1em;
-  padding-top: calc(0.5em - 1px);
-
-  font-size: 1.25rem;
-  height: 2.5em;
-
   display: inline-flex;
-  box-shadow: none;
+  min-height: 3rem;
   align-items: center;
-  text-align: center;
   justify-content: center;
-  white-space: nowrap;
-
-  a {
-    text-decoration: none;
-    color: white;
-  }
+  gap: 0.55rem;
+  padding: 0.7rem 1.35rem;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--sage);
+  color: var(--on-accent);
+  cursor: pointer;
+  font-weight: 750;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transition: transform 160ms ease;
 
   &:hover {
-    a {
-      color: #0a0a0a;
-    }
-
-    background-color: white;
-    border-color: white;
-    color: #0a0a0a;
-  }
-
-  &--light {
-    @extend .button;
-    border-color: #0a0a0a;
-    color: #0a0a0a;
-
-    a {
-      color: #0a0a0a;
-    }
-
-    &:hover {
-      a {
-        color: white;
-      }
-
-      background-color: #0a0a0a;
-      border-color: #0a0a0a;
-      color: white;
-    }
+    transform: translateY(-2px);
   }
 }

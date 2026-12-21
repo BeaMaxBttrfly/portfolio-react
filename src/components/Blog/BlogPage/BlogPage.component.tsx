@@ -1,11 +1,3 @@
-import {
-  Center,
-  Container,
-  Image,
-  Loader,
-  useMantineColorScheme,
-} from '@mantine/core';
-
 import { Prism } from '@mantine/prism';
 import ReactMarkdown from 'react-markdown';
 import styles from './BlogPage.module.scss';
@@ -29,18 +21,18 @@ function ExternalLink(props: any) {
 }
 
 function BlogPage({ image, title, routerId, markdown }: BlogPageProps) {
-  const { colorScheme } = useMantineColorScheme();
-  const lightColourScheme = colorScheme === 'light';
   useDocumentTitle(`${title} ✨ Bee Maxwell`);
 
   return !markdown ? (
-    <Center>
-      <Loader />
-    </Center>
-  ) : (
-    <Container
-      className={lightColourScheme ? styles['page--light'] : styles.page}
+    <div
+      className={styles.loading}
+      role="status"
+      aria-label="Loading article"
     >
+      <span aria-hidden="true" />
+    </div>
+  ) : (
+    <article className={styles.page}>
       <Helmet>
         <meta name="description" content={title} />
 
@@ -56,7 +48,12 @@ function BlogPage({ image, title, routerId, markdown }: BlogPageProps) {
         <meta name="twitter:title" content={title} />
       </Helmet>
       {image && (
-        <Image radius={'md'} src={image} imageProps={{ loading: 'lazy' }} />
+        <img
+          className={styles.cover}
+          src={image}
+          alt={title}
+          loading="lazy"
+        />
       )}
       <ReactMarkdown
         rehypePlugins={[rehypeRaw]}
@@ -78,7 +75,7 @@ function BlogPage({ image, title, routerId, markdown }: BlogPageProps) {
         }}
         children={markdown}
       />
-    </Container>
+    </article>
   );
 }
 
