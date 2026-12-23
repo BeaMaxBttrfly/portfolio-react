@@ -25,6 +25,7 @@
 </details>
 
 <!-- About Project -->
+
 ## About
 
 This project was created to replace an aging Angular version of my personal portfolio in React.
@@ -33,11 +34,13 @@ Description:
 The project is using React as it's framework and is using Typescript as the language. Styling is created using CSS Modules and SCSS.
 
 <!-- Getting Started -->
+
 ## Getting Started
 
 Below contains the basic build steps needed to get this project running and various commands that you can use.
 
 ### Requirements
+
 Build Steps (Dev):
 
 1. `yarn`
@@ -47,23 +50,29 @@ Build Steps (Production):
 
 1. `yarn`
 2. `yarn build`
-3. `serve -s build` or deploy using a service like Vercel
+3. Deploy to Netlify; the repository's `netlify.toml` configures the build, publish directory, and SSR function.
 
 ### Available Scripts
 
 Commands;
-- `yarn start`
-Starts the project
-- `yarn build`
-Builds the project
-- `yarn test`
-Test the project (No tests exist currently)
-- `yarn eject`
-Note: this is a one-way operation. Once you eject, you can’t go back!
 
-If you aren’t satisfied with the build tool and configuration choices, you can eject at any time. This command will remove the single build dependency from your project.
+- `yarn start`
+  Starts the project
+- `yarn build`
+  Builds the project
+- `yarn test`
+  Runs the Vitest suite.
+
+### Server-rendered deployment
+
+The production build includes the Vite client assets and the server renderer used by the Netlify SSR function. Netlify reads `netlify.toml`, which sets `yarn build` as the build command, `build` as the publish directory, and `netlify/functions` as the functions directory. The function bundle includes the generated HTML template and server renderer.
+
+The SSR function reads the public `blog_posts` and `case_studies` collections from `https://portfolio-pb.fly.dev`; those collections must remain publicly readable for server rendering and the sitemap. No PocketBase credentials are required.
+
+Page metadata and sitemap URLs use `https://www.beemaxwell.co.uk` as the canonical origin. Update the application metadata configuration if the production domain changes.
 
 ## Styling
+
 This project makes use of SASS and Mantine as the component library.
 
 Documentation for Mantine can be found here:

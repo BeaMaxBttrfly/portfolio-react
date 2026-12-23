@@ -1,0 +1,9 @@
+[build]
+  environment = { NODE_VERSION = "20" }
+  command = "yarn build"
+  publish = "build"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["build/index.html", "build/server/**"]

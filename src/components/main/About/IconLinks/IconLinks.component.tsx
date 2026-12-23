@@ -28,7 +28,7 @@ function IconLinks() {
             className={styles.icon}
             target="_blank"
             rel="noreferrer"
-            href="https://www.linkedin.com/in/bea-maxwell-13498316b/"
+            href="https://www.linkedin.com/in/bee-maxwell-13498316b/"
             aria-label="LinkedIn"
           >
             <FontAwesomeIcon icon={faLinkedin} aria-hidden="true" />

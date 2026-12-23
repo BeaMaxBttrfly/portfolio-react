@@ -1,15 +1,14 @@
 import { Prism } from '@mantine/prism';
 import ReactMarkdown from 'react-markdown';
 import styles from './BlogPage.module.scss';
-import { useDocumentTitle } from '@mantine/hooks';
 import rehypeRaw from 'rehype-raw';
-import { Helmet } from 'react-helmet-async';
+import { Record } from 'pocketbase';
+import { Post } from '../../../data/portfolioData';
+import PageMeta from '../../../seo/PageMeta';
 
 type BlogPageProps = {
   image?: string;
-  title: string;
-  routerId: string;
-  markdown: string;
+  post: Post | Record;
 };
 
 function ExternalLink(props: any) {
@@ -20,62 +19,56 @@ function ExternalLink(props: any) {
   );
 }
 
-function BlogPage({ image, title, routerId, markdown }: BlogPageProps) {
-  useDocumentTitle(`${title} ✨ Bee Maxwell`);
+function BlogPage({ image, post }: BlogPageProps) {
+  const metadataData = {
+    blogPosts: [post],
+    caseStudies: [],
+  };
 
-  return !markdown ? (
-    <div
-      className={styles.loading}
-      role="status"
-      aria-label="Loading article"
-    >
-      <span aria-hidden="true" />
-    </div>
-  ) : (
-    <article className={styles.page}>
-      <Helmet>
-        <meta name="description" content={title} />
-
-        <meta property="og:title" content={title} />
-        <meta property="og:image" content={image} />
-        <meta
-          property="og:url"
-          content={`https://www.beamaxwell.dev/blog/${routerId}`}
-        />
-
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content={image} />
-        <meta name="twitter:title" content={title} />
-      </Helmet>
-      {image && (
-        <img
-          className={styles.cover}
-          src={image}
-          alt={title}
-          loading="lazy"
-        />
+  return (
+    <>
+      <PageMeta path={`/blog/${post.routerId}`} data={metadataData} />
+      {!post.markdownText ? (
+        <div
+          className={styles.loading}
+          role="status"
+          aria-label="Loading article"
+        >
+          <span aria-hidden="true" />
+        </div>
+      ) : (
+        <article className={styles.page}>
+          {image && (
+            <img
+              className={styles.cover}
+              src={image}
+              alt={post.title}
+              loading="eager"
+            />
+          )}
+          <ReactMarkdown
+            rehypePlugins={[rehypeRaw]}
+            components={{
+              a: ExternalLink,
+              code({ node, inline, className, children, ...props }) {
+                return !inline ? (
+                  <Prism
+                    children={String(children).replace(/\n$/, '')}
+                    language="jsx"
+                    {...props}
+                  />
+                ) : (
+                  <code className={className} {...props}>
+                    {children}
+                  </code>
+                );
+              },
+            }}
+            children={post.markdownText}
+          />
+        </article>
       )}
-      <ReactMarkdown
-        rehypePlugins={[rehypeRaw]}
-        components={{
-          a: ExternalLink,
-          code({ node, inline, className, children, ...props }) {
-            return !inline ? (
-              <Prism
-                children={String(children).replace(/\n$/, '')}
-                language="jsx"
-                {...props}
-              />
-            ) : (
-              <code className={className} {...props}>
-                {children}
-              </code>
-            );
-          },
-        }}
-        children={markdown}
-      />
-    </article>
+    </>
   );
 }
 
