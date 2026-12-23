@@ -1,18 +1,104 @@
-.header {
-  padding: 3rem 1.5rem;
+.container {
+  width: min(100% - 2.5rem, 76rem);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vw, 6rem) 0;
 }
 
-.title {
-  color: white;
-  font-size: 2rem;
-  line-height: 1.125;
+.header {
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+  text-align: center;
 
-  &--light {
-    @extend .title;
-    color: #0a0a0a;
+  h1 {
+    color: var(--line);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    letter-spacing: -0.07em;
   }
 }
 
 .studies {
-  padding: 80px 0;
+  display: grid;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.study {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1.5px solid color-mix(in srgb, var(--line) 45%, transparent);
+  border-radius: 1.8rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+
+  &--reverse {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+
+    .imageFrame {
+      order: 2;
+    }
+
+    .studyContent {
+      order: 1;
+    }
+  }
+}
+
+.imageFrame {
+  display: grid;
+  min-height: 15rem;
+  place-items: center;
+  padding: 1rem;
+  transform: rotate(-1.5deg);
+  border: 1.5px solid var(--line);
+  border-radius: 1.2rem;
+  background: var(--paper);
+
+  img {
+    display: block;
+    width: 100%;
+    max-height: 24rem;
+    object-fit: contain;
+  }
+}
+
+.studyContent {
+  min-width: 0;
+}
+
+.loading {
+  display: grid;
+  min-height: 15rem;
+  place-items: center;
+
+  span {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 3px solid color-mix(in srgb, var(--line) 25%, transparent);
+    border-top-color: var(--line);
+    border-radius: 50%;
+    animation: spin 750ms linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .container {
+    width: min(100% - 2rem, 40rem);
+  }
+
+  .study,
+  .study--reverse {
+    grid-template-columns: 1fr;
+
+    .imageFrame,
+    .studyContent {
+      order: 0;
+    }
+  }
 }

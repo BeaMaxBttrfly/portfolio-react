@@ -1,4 +1,4 @@
-import { ActionIcon, useMantineColorScheme } from '@mantine/core';
+import { useMantineColorScheme } from '@mantine/core';
 import { useHotkeys } from '@mantine/hooks';
 import { SunIcon, MoonIcon } from '@modulz/radix-icons';
 
@@ -9,18 +9,19 @@ function ColourToggle() {
   useHotkeys([['mod+B', () => toggleColorScheme()]]);
 
   return (
-    <ActionIcon
-      variant="transparent"
-      color={dark ? 'yellow' : 'blue'}
+    <button
+      className="theme-toggle"
+      type="button"
       onClick={() => toggleColorScheme()}
-      title="Toggle color scheme"
+      aria-label={`Switch to ${dark ? 'light' : 'dark'} theme`}
+      title={`Switch to ${dark ? 'light' : 'dark'} theme`}
     >
       {dark ? (
-        <SunIcon style={{ width: 32, height: 32 }} />
+        <SunIcon aria-hidden="true" />
       ) : (
-        <MoonIcon style={{ width: 32, height: 32 }} />
+        <MoonIcon aria-hidden="true" />
       )}
-    </ActionIcon>
+    </button>
   );
 }
 

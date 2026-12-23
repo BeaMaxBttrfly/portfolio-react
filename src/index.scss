@@ -1,17 +1,66 @@
 * {
-  padding: 0;
-  margin: 0;
   box-sizing: border-box;
+}
+
+:root {
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Montserrat', sans-serif;
+}
+
+html {
   scroll-behavior: smooth;
 }
 
 body {
-  transition: 0.3s;
+  margin: 0;
+  background: #f4f1eb;
+  color: #292826;
+  font-family: var(--font-body);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --paper: #f4f1eb;
+  --surface: #fbf9f5;
+  --ink: #292826;
+  --muted-ink: #666560;
+  --line: #667448;
+  --on-accent: #292826;
+  --rose: #c06080;
+  --ochre: #b59b59;
+  --sage: #bfc7a5;
+  --shadow: 4px 4px 0 rgba(68, 61, 47, 0.14);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #171615;
+  --surface: #242120;
+  --ink: #f2efeb;
+  --muted-ink: #c2bbb6;
+  --line: #df736b;
+  --on-accent: #211817;
+  --rose: #c9534b;
+  --ochre: #d76b62;
+  --sage: #e88e83;
+  --shadow: 4px 4px 0 rgba(0, 0, 0, 0.38);
+}
+
+[data-theme] {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 p {
-  padding: 0;
-  margin: 0 0 30px 0;
+  margin: 0 0 1.25rem;
+  line-height: 1.65;
 }
 
 h1,
@@ -20,11 +69,76 @@ h3,
 h4,
 h5,
 h6 {
-  font-weight: 400;
-  margin: 0 0 20px 0;
-  padding: 0;
+  margin: 0;
+  color: var(--ink, #292826);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.08;
 }
 
-::-webkit-scrollbar {
-  display: none;
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  width: 2.7rem;
+  height: 2.7rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--line);
+  cursor: pointer;
+  transition: transform 160ms ease, background-color 160ms ease;
+
+  svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  &:hover {
+    transform: rotate(12deg);
+    background: var(--sage);
+    color: var(--on-accent);
+  }
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--ochre);
+  color: var(--on-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .theme-toggle {
+    order: 3;
+  }
 }

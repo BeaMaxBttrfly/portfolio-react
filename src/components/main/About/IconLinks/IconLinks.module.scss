@@ -1,27 +1,43 @@
 .container {
-  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+
+  h3 {
+    color: var(--muted-ink);
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+}
+
+.links {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  gap: 0.55rem;
+  list-style: none;
 }
 
 .icon {
-  float: left;
-  background: transparent;
-  width: 64px;
-  height: 64px;
-  display: flex;
-  justify-content: center;
+  display: inline-flex;
+  width: 2.8rem;
+  height: 2.8rem;
   align-items: center;
-  flex-direction: column;
-  text-align: center;
+  justify-content: center;
   border-radius: 50%;
-  border: 2px solid #c94b62;
-  padding: 0 0 4px 0;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--line);
+  font-size: 1.2rem;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transition: transform 160ms ease, background-color 160ms ease;
 
-  i {
-    color: #c94b62;
-    font-size: 32px;
-  }
-
-  &:last-child {
-    margin-left: 0.825em;
+  &:hover {
+    transform: translateY(-3px) rotate(-4deg);
+    background: var(--rose);
+    color: var(--on-accent);
   }
 }

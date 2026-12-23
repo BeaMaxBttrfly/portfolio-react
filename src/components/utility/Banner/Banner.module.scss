@@ -1,65 +1,54 @@
 .background {
-  background-color: white;
-  height: 100%;
-
-  &--light {
-    @extend .background;
-    background-color: #333;
-  }
+  position: relative;
+  padding: clamp(2.5rem, 6vw, 5rem) 1.25rem;
+  border-top: 1px dashed color-mix(in srgb, var(--line) 45%, transparent);
+  background:
+    radial-gradient(circle at 12% 40%, color-mix(in srgb, var(--rose) 30%, transparent), transparent 13rem),
+    var(--surface);
 }
 
 .content {
-  max-width: 60vw;
-  align-items: center;
-  padding: 1.875em 0;
+  width: min(100%, 56rem);
   margin: 0 auto;
-  font-weight: 500;
-  justify-content: center;
-  align-items: center;
   text-align: center;
 
   h2 {
-    font-size: 2em;
-    font-weight: 600;
-    line-height: 3em;
+    margin-bottom: 0.8rem;
+    color: var(--line);
+    font-size: clamp(2rem, 4vw, 3.3rem);
+    letter-spacing: -0.06em;
   }
 
-  a {
-    text-transform: uppercase;
-    text-decoration: none;
-    letter-spacing: 1px;
-    display: inline-block;
-    padding: 8px 28px;
-    border-radius: 50px;
-    transition: 0.5s;
-    margin: 10px;
-    border: 2px solid #333;
-    color: #333;
-  }
-
-  h2,
   p {
-    color: #333;
+    max-width: 60ch;
+    margin: 0 auto 1.3rem;
+    color: var(--muted-ink);
   }
+}
 
-  &--light {
-    @extend .content;
+.action {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.35rem;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--ochre);
+  color: var(--on-accent);
+  font-size: 0.9rem;
+  font-weight: 750;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transition: transform 160ms ease, box-shadow 160ms ease;
 
-    h2,
-    p {
-      color: #f7fffd;
-    }
-
-    a {
-      border: 2px solid #f7fffd;
-      color: #f7fffd;
-    }
+  &:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 color-mix(in srgb, var(--line) 20%, transparent);
   }
 }
 
 .icon {
-  align-items: center;
-  display: inline-flex;
-  justify-content: center;
-  margin-right: 0.6em;
+  margin-right: 0.55rem;
 }

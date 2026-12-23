@@ -1,9 +1,65 @@
 .blog {
-  max-width: 90vw;
-  padding: 1.875em 0;
+  display: grid;
+  width: min(100% - 2.5rem, 76rem);
   margin: 0 auto;
+  padding: clamp(2.5rem, 7vw, 6rem) 0;
+  gap: clamp(2rem, 5vw, 4rem);
 }
 
-.centre-blog {
-  margin-bottom: 3em;
+.featured,
+.grid {
+  min-width: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  align-items: stretch;
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.loading,
+.empty {
+  display: grid;
+  min-height: 18rem;
+  place-items: center;
+}
+
+.empty {
+  width: min(100% - 2.5rem, 76rem);
+  margin: clamp(2.5rem, 7vw, 6rem) auto;
+  padding: 2rem;
+  border: 1.5px solid color-mix(in srgb, var(--line) 45%, transparent);
+  border-radius: 1.5rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  text-align: center;
+
+  p {
+    margin: 0;
+    color: var(--muted-ink);
+    font-family: var(--font-body);
+    font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+  }
+}
+
+.loading span {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 3px solid color-mix(in srgb, var(--line) 25%, transparent);
+  border-top-color: var(--line);
+  border-radius: 50%;
+  animation: spin 750ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .blog {
+    width: min(100% - 2rem, 40rem);
+  }
 }

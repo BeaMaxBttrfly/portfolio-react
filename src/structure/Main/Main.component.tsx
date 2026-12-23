@@ -1,4 +1,3 @@
-import { Center, Loader, useMantineColorScheme } from '@mantine/core';
 import { Route, Routes } from 'react-router-dom';
 
 import Blog from '../../components/Blog/Blog.component';
@@ -11,16 +10,19 @@ import getFileUrl from '../../components/CaseStudies/apiHooks/getFileUrl';
 import useBlog from '../../components/Blog/apiHooks/useBlog';
 import useCaseStudies from '../../components/CaseStudies/apiHooks/useCaseStudies';
 import NotFound from '../../components/NotFound/NotFound.component';
+import styles from './Main.module.scss';
 
 function Main() {
   const { data: caseStudies } = useCaseStudies();
   const { data: blog_posts } = useBlog();
-  const { colorScheme } = useMantineColorScheme();
 
   return !caseStudies || !blog_posts ? (
-    <Center>
-      <Loader />
-    </Center>
+    <div className={styles.loading}>
+      <div className={styles['loading-status']} role="status">
+        <span className={styles.spinner} aria-hidden="true" />
+        <span>Loading content...</span>
+      </div>
+    </div>
   ) : (
     <Routes>
       <Route path="*" element={<NotFound />} />
@@ -36,7 +38,6 @@ function Main() {
               <StudyInfo
                 data={caseStudy}
                 image={getFileUrl(caseStudy, caseStudy.studyImg)}
-                altColour={colorScheme === 'light'}
                 hostedLink={caseStudy.hostedLink}
                 hideButton={caseStudy.hostedLink.length === 0}
               />
@@ -50,14 +51,12 @@ function Main() {
               <StudyInfo
                 data={caseStudy}
                 image={getFileUrl(caseStudy, caseStudy.studyImg)}
-                altColour={colorScheme === 'light'}
                 hostedLink={caseStudy.hostedLink}
                 hideButton={caseStudy.hostedLink.length === 0}
                 childComp={
                   <DownloadButton
                     buttonText={'Download Dissertation'}
                     buttonLink={require('../../assets/docs/Honours - Final Report (Bea Maxwell).docx')}
-                    altColour={colorScheme === 'light'}
                   />
                 }
               />

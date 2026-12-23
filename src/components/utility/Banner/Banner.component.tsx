@@ -5,7 +5,6 @@ import styles from './Banner.module.scss';
 type BannerProps = {
   title?: string;
   desc?: string;
-  altColour?: boolean;
   buttonText?: string;
   buttonLink?: string;
   buttonDownload?: boolean;
@@ -16,7 +15,6 @@ type BannerProps = {
 function Banner({
   title,
   desc,
-  altColour,
   buttonText,
   buttonLink,
   buttonDownload,
@@ -24,14 +22,13 @@ function Banner({
   buttonIcon,
 }: BannerProps) {
   return (
-    <div
-      className={altColour ? styles.background : styles['background--light']}
-    >
-      <div className={altColour ? styles.content : styles['content--light']}>
+    <section className={styles.background}>
+      <div className={styles.content}>
         <h2>{title}</h2>
         <p>{desc}</p>
         {buttonDownload ? (
           <a
+            className={styles.action}
             href={buttonLink}
             target="_blank"
             download={buttonDownloadText}
@@ -40,7 +37,6 @@ function Banner({
             {buttonIcon ? (
               <FontAwesomeIcon
                 icon={faFile}
-                color={altColour ? '#333' : '#f7fffd'}
                 className={styles.icon}
               />
             ) : (
@@ -49,11 +45,15 @@ function Banner({
             {buttonText}
           </a>
         ) : (
-          <a href={buttonLink} target="_blank" rel="noreferrer">
+          <a
+            className={styles.action}
+            href={buttonLink}
+            target="_blank"
+            rel="noreferrer"
+          >
             {buttonIcon ? (
               <FontAwesomeIcon
                 icon={faFile}
-                color={altColour ? '#333' : '#f7fffd'}
                 className={styles.icon}
               />
             ) : (
@@ -63,7 +63,7 @@ function Banner({
           </a>
         )}
       </div>
-    </div>
+    </section>
   );
 }
 

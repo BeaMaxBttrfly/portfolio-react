@@ -1,12 +1,10 @@
-import { Center, Grid, Image, Text, Title } from '@mantine/core';
-
 import CallToAction from '../CallToAction/CallToAction.component';
 import styles from './StudyInfo.module.scss';
 import { useDocumentTitle } from '@mantine/hooks';
 
 type CaseStudyJson = {
   title: string;
-  desc: string;
+  description: string;
   framework: string;
   language: string;
   about: string;
@@ -14,7 +12,6 @@ type CaseStudyJson = {
 
 type StudyInfoProps = {
   hostedLink?: string;
-  altColour?: boolean;
   data?: CaseStudyJson;
   image?: string;
   hideButton?: boolean;
@@ -23,7 +20,6 @@ type StudyInfoProps = {
 
 function StudyInfo({
   hostedLink,
-  altColour,
   data,
   image,
   hideButton,
@@ -32,62 +28,37 @@ function StudyInfo({
   useDocumentTitle(`${data?.title} ✨ Bee Maxwell`);
 
   return (
-    <>
-      <div className={styles.container}>
-        <Grid className={styles.content} justify="center" align="center">
-          <Grid.Col md={6} lg={4}>
-            <Image
-              src={image}
-              alt={`${data?.title} case study image`}
-              height={300}
-              fit="contain"
-            />
-          </Grid.Col>
-          <Grid.Col md={6} lg={4}>
-            <CallToAction
-              title={data?.title}
-              desc={data?.desc}
-              externalLink={true}
-              buttonLink={hostedLink ?? ''}
-              buttonText={'Visit'}
-              altColour={altColour}
-              hideButton={hideButton}
-            />
-            <Center>{childComp}</Center>
-          </Grid.Col>
-        </Grid>
-
-        <Grid className={styles.content} justify="center" align="center">
-          <Grid.Col md={6} lg={4}>
-            <Title
-              className={altColour ? styles['details--light'] : styles.details}
-              order={2}
-            >
-              Framework: {data?.framework}
-            </Title>
-            <Title
-              className={altColour ? styles['details--light'] : styles.details}
-              order={2}
-            >
-              Language: {data?.language}
-            </Title>
-          </Grid.Col>
-          <Grid.Col md={6} lg={4}>
-            <Title
-              className={
-                altColour ? styles['aboutHeader--light'] : styles.aboutHeader
-              }
-              order={1}
-            >
-              About this Project
-            </Title>
-            <Text className={altColour ? styles['about--light'] : styles.about}>
-              {data?.about}
-            </Text>
-          </Grid.Col>
-        </Grid>
+    <article className={styles.container}>
+      <div className={styles.intro}>
+        {image && (
+          <figure className={styles.imageFrame}>
+            <img src={image} alt={`${data?.title} case study image`} />
+          </figure>
+        )}
+        <div className={styles.summary}>
+          <CallToAction
+            title={data?.title}
+            desc={data?.description}
+            headingLevel={1}
+            externalLink={true}
+            buttonLink={hostedLink ?? ''}
+            buttonText={'Visit'}
+            hideButton={hideButton}
+          />
+          {childComp && <div className={styles.childAction}>{childComp}</div>}
+        </div>
       </div>
-    </>
+      <div className={styles.details}>
+        <div className={styles.metadata}>
+          <h2>Framework: {data?.framework}</h2>
+          <h2>Language: {data?.language}</h2>
+        </div>
+        <section className={styles.about}>
+          <h2>About this Project</h2>
+          <p>{data?.about}</p>
+        </section>
+      </div>
+    </article>
   );
 }
 

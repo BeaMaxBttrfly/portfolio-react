@@ -44,7 +44,9 @@ function App() {
           withNormalizeCSS
         >
           <HelmetProvider>
-            <Layout />
+            <div data-theme={colourScheme}>
+              <Layout />
+            </div>
           </HelmetProvider>
         </MantineProvider>
       </ColorSchemeProvider>
